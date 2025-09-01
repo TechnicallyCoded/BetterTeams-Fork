@@ -1,10 +1,9 @@
 package com.booksaw.betterTeams.commands.teama;
 
-import com.booksaw.betterTeams.CommandResponse;
-import com.booksaw.betterTeams.Team;
-import com.booksaw.betterTeams.Utils;
+import com.booksaw.betterTeams.*;
 import com.booksaw.betterTeams.commands.SubCommand;
 import com.booksaw.betterTeams.message.MessageManager;
+import com.booksaw.betterTeams.message.StaticMessage;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.command.CommandSender;
 
@@ -23,6 +22,12 @@ public class LeaveTeama extends SubCommand {
 		Team team = Team.getTeam(p);
 		if (team == null) {
 			return new CommandResponse("admin.inTeam");
+		}
+
+		if (team.getTeamPlayer(p) == null) {
+			Team.getTeamManager().playerLeaveTeam(team, new TeamPlayer(p, PlayerRank.DEFAULT));
+			Main.plugin.getLogger().warning("Player data lookup desync, removing player from cache");
+			return new CommandResponse(true, "admin.leave.success");
 		}
 
 		if (team.removePlayer(p)) {
