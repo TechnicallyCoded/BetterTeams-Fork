@@ -233,8 +233,11 @@
                         <filter>
                             <artifact>*:*</artifact>
                             <excludes>
-                                <exclude>META-INF/*</exclude>
-                                <exclude>META-INF/versions/**</exclude>
+                                <exclude>META-INF/**</exclude>
+                                <exclude>org/intellij/lang/annotations/**</exclude>
+                                <exclude>org/jetbrains/annotations/**</exclude>
+                                <exclude>org/jspecify/annotations/**</exclude>
+                                <exclude>com/google/**</exclude>
                             </excludes>
                         </filter>
                     </filters>
